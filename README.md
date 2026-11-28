@@ -57,6 +57,16 @@ The app container is based on Python 3.12 and installs Poppler utilities for PDF
 
    The API listens on port `8000`. Forward that port in VS Code if it is not forwarded automatically.
 
+## Run with Docker Compose
+
+The root `Dockerfile` packages the API and its sibling Python modules (`app_queue`, `db`, and `utils`) into the image. Build and start the API together with MongoDB and Valkey:
+
+```bash
+docker compose -f docker-compose.prod.yml up --build
+```
+
+Set `OPENAI_API_KEY` in the root `.env` file before starting. The Compose setup starts an RQ worker as well as the API. Open `http://localhost:8000/docs` to try the endpoints.
+
 ## API
 
 Interactive API documentation is available at `http://localhost:8000/docs`.
